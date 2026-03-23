@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff5f9);
+      text-align: center;
+      overflow-x: hidden;
+      transition: 0.5s;
+    }
+
+    .dark {
+      background: linear-gradient(135deg, #0f0f1a, #1a001f);
+      color: #ff99cc;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      width: 80%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dark .card {
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+    }
+
+    button {
+      background: #ff4d88;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    /* 💓 Heartbeat */
+    .heartbeat {
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%,100% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+    }
+
+    /* 💌 Typing */
+    #typing {
+      border-right: 2px solid #ff4d88;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 5s steps(50) forwards;
+    }
+
+    @keyframes typing {
+      from {width: 0;}
+      to {width: 100%;}
+    }
+
+    /* 💌 Popup */
+    #popup {
+      margin-top: 10px;
+      background: #ff4d88;
+      color: white;
+      padding: 12px;
+      border-radius: 15px;
+      font-size: 16px;
+      display: none;
+    }
+
+    /* 💖 Secret */
+    #secretBox {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #fff0f5;
+      animation: openLetter 1s ease forwards;
+    }
+
+    @keyframes openLetter {
+      from {transform: scale(0.5); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    /* 🌸 PETALS BACKGROUND */
+    .petal {
+      position: fixed;
+      top: -50px;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50% 50% 50% 0;
+      opacity: 0.6;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>For You 💖</h1>
+
+<button onclick="toggleMode()">🌙 Night Mode</button>
+
+<div class="card" id="question" style="display:block;">
+  <h2>Are you missing me? 🥺</h2>
+  <button onclick="yes()">Yes 💖</button>
+  <button onclick="no()">No 😶</button>
+</div>
+
+<div class="card" id="noMsg">
+  <h2>Then come back when you do... 💔</h2>
+</div>
+
+<div class="card" id="main">
+
+  <h2 id="typing">
+    If you're here... I know you're missing me 🥺💖
+  </h2>
+
+  <h2 class="heartbeat">💓 Our Song</h2>
+
+  <audio controls autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="popup"></div>
+
+  <p style="margin-top:20px;">
+    “Whenever you play this song, just know I’m thinking of you too.” 💖
+  </p>
+
+  <button onclick="showSecret()">Open this only if it’s hurting a little 🥺💌</button>
+
+  <div id="secretBox">
+    <p>
+      I know you’re trying to stay strong…  
+      but I miss you too 🥺💖  
+      my heart somehow always finds you 💔✨
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function yes() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    showMessages();
+  }
+
+  function no() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("noMsg").style.display = "block";
+  }
+
+  function toggleMode() {
+    document.body.classList.toggle("dark");
+  }
+
+  function showSecret() {
+    document.getElementById("secretBox").style.display = "block";
+  }
+
+  const messages = [
+    "I miss you 🥺",
+    "This song is for you 🎶",
+    "Close your eyes and feel me 💖",
+    "I'm always here 🫶"
+  ];
+
+  function showMessages() {
+    let i = 0;
+    setInterval(() => {
+      let popup = document.getElementById("popup");
+      popup.innerText = messages[i];
+      popup.style.display = "block";
+
+      setTimeout(() => popup.style.display = "none", 3000);
+
+      i = (i + 1) % messages.length;
+    }, 5000);
+  }
+
+  /* 🌸 PETALS GENERATOR */
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 8000);
+  }
+
+  setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
